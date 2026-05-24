@@ -1,0 +1,17 @@
+body {
+  background: #f8fafc;
+}
+
+.navbar-brand {
+  font-weight: 700;
+}
+
+.card,
+.form-control,
+.btn {
+  box-shadow: 0 1px 8px rgba(24, 39, 75, 0.08);
+}
+
+input::placeholder {
+  color: #9ca3af;
+}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mx-auto" style="max-width: 840px;">
+  <h2 class="mb-4">Asthma Risk Prediction</h2>
+  <p class="text-muted">Enter patient values using the same features your trained model expects.</p>
+  <form method="post" action="{{ url_for('predict') }}">
+    <div class="row g-3">
+      {% for feature in feature_columns %}
+      <div class="col-md-6">
+        <label class="form-label" for="feature_{{ feature|replace(' ', '_') }}">{{ feature }}</label>
+        <input
+          type="text"
+          class="form-control"
+          id="feature_{{ feature|replace(' ', '_') }}"
+          name="feature_{{ feature }}"
+          placeholder="Enter value for {{ feature }}"
+          required
+        />
+      </div>
+      {% endfor %}
+    </div>
+    <button type="submit" class="btn btn-success btn-lg mt-4">Predict</button>
+  </form>
+</div>
+{% endblock %}
